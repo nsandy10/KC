@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img" aria-label="Pattasu chit illustration">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EBD59E"/>
+      <stop offset="1" stop-color="#A8781F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#F7E7BE" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#F7E7BE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="300" rx="18" fill="#F2F4F7"/>
+  <circle cx="300" cy="150" r="130" fill="url(#glow)"/>
+
+  <!-- coin ring -->
+  <circle cx="300" cy="150" r="92" fill="#FFFFFF" stroke="#E3E6EC" stroke-width="2"/>
+  <circle cx="300" cy="150" r="78" fill="none" stroke="#E8D9B0" stroke-width="1.5" stroke-dasharray="4 6"/>
+  <path d="M300 58 A92 92 0 0 1 392 150" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- wallet -->
+  <rect x="252" y="124" width="96" height="58" rx="10" fill="#1E2430"/>
+  <rect x="318" y="144" width="36" height="20" rx="6" fill="#A8781F"/>
+  <circle cx="332" cy="154" r="3" fill="#FFFFFF"/>
+  <text x="274" y="162" font-family="Georgia, serif" font-size="22" font-weight="700" fill="#EBD59E">₹</text>
+
+  <!-- labels -->
+  <rect x="120" y="150" width="84" height="28" rx="14" fill="#FFFFFF" stroke="#A8781F" stroke-width="1.2"/>
+  <text x="162" y="169" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="#1E2430">11 + 1</text>
+  <rect x="410" y="200" width="92" height="28" rx="14" fill="#FBF4E4" stroke="#A8781F" stroke-width="1.2"/>
+  <text x="456" y="219" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" fill="#8A6418">12th Free</text>
+
+  <!-- lamp -->
+  <ellipse cx="481" cy="86" rx="4" ry="8" fill="#EBD59E"/>
+  <path d="M466 98 H496 Q490 112 481 112 Q472 112 466 98 Z" fill="url(#gold)"/>
+
+  <!-- swoosh -->
+  <path d="M258 236 Q300 250 342 236" fill="none" stroke="#D9B66E" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- sparkles -->
+  <path d="M90 78 Q90 90 102 90 Q90 90 90 102 Q90 90 78 90 Q90 90 90 78 Z" fill="#A8781F"/>
+  <path d="M500 104 Q500 114 510 114 Q500 114 500 124 Q500 114 490 114 Q500 114 500 104 Z" fill="#A8781F"/>
+  <path d="M170 222 Q170 230 178 230 Q170 230 170 238 Q170 230 162 230 Q170 230 170 222 Z" fill="#D9B66E"/>
+  <path d="M520 240 Q520 252 532 252 Q520 252 520 264 Q520 252 508 252 Q520 252 520 240 Z" fill="#A8781F"/>
+</svg>

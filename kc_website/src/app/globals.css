@@ -1,0 +1,468 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background: #ffffff;
+  }
+  body {
+    @apply bg-page text-ink font-sans antialiased;
+    background: #ffffff;
+  }
+}
+
+@layer components {
+  .kc-card {
+    @apply rounded-[24px] bg-card-gradient shadow-card ring-1 ring-black/[0.04];
+  }
+  .kc-btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-[12px] bg-gold-gradient px-5 py-3 text-sm font-semibold text-navy shadow-gold transition duration-200 hover:-translate-y-0.5;
+  }
+  .kc-btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-[10px] ring-1 ring-black/10 shadow-sm bg-section px-4 py-2 text-sm font-semibold text-ink transition hover:-translate-y-0.5 hover:shadow-card-hover;
+  }
+  .kc-eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.2em] text-gold;
+  }
+  .kc-pill {
+    @apply inline-flex items-center gap-2 rounded-full ring-1 ring-black/5 shadow-sm bg-section px-4 py-1.5 text-xs font-semibold text-gold;
+  }
+}
+
+/* Cracker loader: a small rocket rises, then bursts into sparks, then repeats. */
+.kc-loader {
+  position: fixed;
+}
+.kc-rocket {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 3px;
+  height: 7px;
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: linear-gradient(#fff3c4, #d6b56d);
+  box-shadow: 0 0 6px rgba(255, 210, 120, 0.9);
+  animation: kc-rise 1.4s ease-in infinite;
+}
+.kc-burst-point {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 0;
+  height: 0;
+}
+.kc-spark {
+  position: absolute;
+  left: -1.5px;
+  top: -1.5px;
+  width: 3px;
+  height: 3px;
+  border-radius: 9999px;
+  background: #C9A55A;
+  box-shadow: 0 0 5px rgba(233, 210, 155, 0.9);
+  opacity: 0;
+  animation: kc-burst 1.4s ease-out infinite;
+  transform: rotate(var(--a)) translateY(0);
+}
+@keyframes kc-rise {
+  0% { opacity: 1; transform: translateY(0); }
+  45% { opacity: 1; transform: translateY(-28px); }
+  50%, 100% { opacity: 0; transform: translateY(-28px); }
+}
+@keyframes kc-burst {
+  0%, 45% { opacity: 0; transform: rotate(var(--a)) translateY(0) scale(0.4); }
+  50% { opacity: 1; transform: rotate(var(--a)) translateY(-6px) scale(1); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(-14px) scale(0.5); }
+}
+/* Flower pot loader: a pot on the ground throws a fan of sparks that arc up and fall. */
+.kc-fp-pot {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  width: 20px;
+  height: 10px;
+  margin-left: -10px;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(#c97a3d, #7a3f18);
+  border-top: 2px solid #d6b56d;
+}
+.kc-fp-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 30px;
+  height: 12px;
+  margin-left: -15px;
+  border-radius: 9999px;
+  background: radial-gradient(ellipse at center, rgba(255, 200, 110, 0.7), rgba(255, 200, 110, 0));
+  animation: kc-fp-glow 0.25s ease-in-out infinite alternate;
+}
+.kc-fp-spark {
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  width: 3px;
+  height: 3px;
+  margin: -1.5px 0 0 -1.5px;
+  border-radius: 9999px;
+  background: #fff3c4;
+  box-shadow: 0 0 5px rgba(255, 210, 120, 0.95);
+  opacity: 0;
+  animation: kc-fp 1.3s ease-out infinite;
+}
+@keyframes kc-fp {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  12% { opacity: 1; }
+  60% { opacity: 1; transform: translate(var(--dx), var(--dy)) scale(1); }
+  100% { opacity: 0; transform: translate(calc(var(--dx) * 1.1), calc(var(--dy) + 26px)) scale(0.5); }
+}
+@keyframes kc-fp-glow {
+  from { opacity: 0.5; transform: scaleX(0.9); }
+  to { opacity: 1; transform: scaleX(1.08); }
+}
+
+/* Chakra loader: the wheel spins and sparks fly off its rim. */
+.kc-spin {
+  animation: kc-spin 0.9s linear infinite;
+}
+@keyframes kc-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.kc-ch-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 3px;
+  height: 3px;
+  margin: -1.5px 0 0 -1.5px;
+  border-radius: 9999px;
+  background: #fff3c4;
+  box-shadow: 0 0 5px rgba(255, 210, 120, 0.95);
+  opacity: 0;
+  animation: kc-ch 1s ease-out infinite;
+}
+@keyframes kc-ch {
+  0% { opacity: 0; transform: rotate(var(--a)) translateY(-11px) scale(0.6); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: rotate(var(--a)) translateY(-22px) scale(0.3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kc-rocket, .kc-spark, .kc-spin, .kc-fp-spark, .kc-fp-glow, .kc-ch-spark { animation: none; }
+  .kc-spark, .kc-fp-spark, .kc-ch-spark { opacity: 0.7; }
+}
+
+/* ---- Motion: only on actionable items. Static text and panels stay still. ---- */
+:root {
+  --kc-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --kc-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Cards that are links: lift on a spring with a soft gold halo, and the picture zooms. */
+.kc-card-action {
+  transition: transform 0.45s var(--kc-spring), box-shadow 0.35s ease;
+}
+.kc-card-action:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 26px 44px -18px rgba(30, 36, 48, 0.28), 0 0 0 1px rgba(168, 120, 31, 0.25);
+}
+.kc-zoom {
+  overflow: hidden;
+}
+.kc-zoom img {
+  transition: transform 0.8s var(--kc-ease);
+}
+.kc-card-action:hover .kc-zoom img {
+  transform: scale(1.06);
+}
+
+/* Buttons: a sheen sweeps across the gold button, both lift on a spring and press down. */
+.kc-btn-gold,
+.kc-btn-ghost {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s var(--kc-spring), box-shadow 0.3s ease, color 0.2s ease, background-color 0.2s ease;
+}
+.kc-btn-gold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.6) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--kc-ease);
+  pointer-events: none;
+}
+.kc-btn-gold:hover::after {
+  transform: translateX(120%);
+}
+.kc-btn-gold:hover,
+.kc-btn-ghost:hover {
+  transform: translateY(-2px);
+}
+.kc-btn-ghost:hover {
+  color: #A8781F;
+}
+.kc-btn-gold:active,
+.kc-btn-ghost:active {
+  transform: translateY(0) scale(0.96);
+}
+
+/* Text links: the arrow after the text slides forward on hover. */
+.kc-link {
+  transition: color 0.2s ease;
+}
+.kc-link:hover {
+  color: #8A6418;
+}
+.kc-arrow {
+  display: inline-block;
+  margin-left: 4px;
+  transition: transform 0.35s var(--kc-spring);
+}
+.kc-link:hover .kc-arrow,
+.kc-btn-gold:hover .kc-arrow {
+  transform: translateX(4px);
+}
+
+/* Carousel dots grow slightly on hover. */
+.kc-dot {
+  transition: width 0.4s var(--kc-spring), background-color 0.3s ease, transform 0.2s ease;
+}
+.kc-dot:hover {
+  transform: scale(1.25);
+}
+
+/* Shown only after the member steps through months or picks a payment. */
+.kc-slide {
+  animation: kc-slide-in 0.5s var(--kc-ease) both;
+}
+@keyframes kc-slide-in {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: none; }
+}
+.kc-quote {
+  animation: kc-quote-in 0.4s var(--kc-ease) both;
+}
+@keyframes kc-quote-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Header links: an underline grows from the left on hover. */
+header nav a:not(.kc-btn-ghost):not(.kc-logo) {
+  position: relative;
+  transition: color 0.2s ease;
+}
+header nav a:not(.kc-btn-ghost):not(.kc-logo)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: #A8781F;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--kc-ease);
+}
+header nav a:not(.kc-btn-ghost):not(.kc-logo):hover::after {
+  transform: scaleX(1);
+}
+
+/* Keyboard focus ring for everything that can be clicked. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #C9A55A;
+  outline-offset: 3px;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kc-card-action,
+  .kc-btn-gold,
+  .kc-btn-gold::after,
+  .kc-btn-ghost,
+  .kc-zoom img,
+  .kc-arrow,
+  .kc-dot,
+  .kc-slide,
+  .kc-quote,
+  .kc-link {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+  header nav a::after {
+    transition: none !important;
+  }
+}
+
+/* ---- Hero fireworks: one 6 s loop, modelled on the reference. Decorative only. ---- */
+.kc-fw {
+  container-type: size;
+}
+.kc-fw-glow {
+  background: radial-gradient(circle at 50% 42%, rgba(233, 205, 140, 0.3), rgba(255, 255, 255, 0) 62%);
+  animation: kc-fw-glow 6s ease-in-out infinite;
+}
+@keyframes kc-fw-glow {
+  0%, 10% { opacity: 0.35; transform: scale(0.96); }
+  16% { opacity: 1; transform: scale(1.02); }
+  34%, 60% { opacity: 0.35; transform: scale(0.96); }
+  68% { opacity: 0.9; transform: scale(1.01); }
+  80%, 100% { opacity: 0.35; transform: scale(0.96); }
+}
+
+/* Rising streaks: a short comet with a bright head, moving in one smooth line into the burst point. */
+.kc-fw-streak {
+  position: absolute;
+  left: calc(50% + var(--x));
+  bottom: 0;
+  width: 2px;
+  height: 14cqh;
+  margin-left: -1px;
+  border-radius: 9999px;
+  transform-origin: 50% 100%;
+  background: linear-gradient(to top, #8A6418 0%, rgba(201, 165, 90, 0.75) 45%, rgba(201, 165, 90, 0) 100%);
+  opacity: 0;
+  animation: kc-fw-streak 6s cubic-bezier(0.5, 0, 0.8, 1) infinite;
+}
+/* Streak B fires after the main burst: it rises to the second burst and arrives at 66%. */
+.kc-fw-streak-b {
+  animation-name: kc-fw-streak-b;
+}
+@keyframes kc-fw-streak-b {
+  0%, 49% { opacity: 0; transform: rotate(var(--r)) translateY(0); }
+  52% { opacity: 1; }
+  66% { opacity: 1; transform: rotate(var(--r)) translateY(-52cqh); }
+  69%, 100% { opacity: 0; transform: rotate(var(--r)) translateY(-52cqh); }
+}
+@keyframes kc-fw-streak {
+  0% { opacity: 0; transform: rotate(var(--r)) translateY(0); }
+  2% { opacity: 1; }
+  14% { opacity: 1; transform: rotate(var(--r)) translateY(-47cqh); }
+  17%, 100% { opacity: 0; transform: rotate(var(--r)) translateY(-47cqh); }
+}
+
+/* Each burst has its own soft flash at its own centre. */
+.kc-fw-flash-core {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(201, 165, 90, 0.85) 0%, rgba(233, 205, 140, 0.45) 30%, rgba(233, 205, 140, 0) 70%);
+  opacity: 0;
+}
+.kc-fw-main .kc-fw-flash-core {
+  animation: kc-fw-flash-main 6s ease-out infinite;
+}
+.kc-fw-second .kc-fw-flash-core {
+  animation: kc-fw-flash-second 6s ease-out infinite;
+}
+@keyframes kc-fw-flash-main {
+  0%, 11% { opacity: 0; transform: scale(0.2); }
+  14% { opacity: 1; transform: scale(0.9); }
+  22%, 100% { opacity: 0; transform: scale(1.8); }
+}
+@keyframes kc-fw-flash-second {
+  0%, 65% { opacity: 0; transform: scale(0.2); }
+  68% { opacity: 1; transform: scale(0.8); }
+  75%, 100% { opacity: 0; transform: scale(1.5); }
+}
+
+/* Sparks: each starts at the centre and stretches outward in one continuous, linear motion (no hold). */
+.kc-fw-burst {
+  position: absolute;
+  inset: 0;
+}
+.kc-fw-spark {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: var(--w);
+  height: var(--len);
+  margin-left: calc(var(--w) / -2);
+  clip-path: polygon(46% 0%, 54% 0%, 78% 72%, 92% 88%, 100% 97%, 50% 100%, 0% 97%, 8% 88%, 22% 72%);
+  border-radius: 9999px;
+  transform-origin: 50% 0;
+  background: linear-gradient(to bottom, rgba(201, 165, 90, 0), var(--c));
+  box-shadow: 0 0 5px rgba(201, 165, 90, 0.5);
+  opacity: 0;
+  animation: kc-fw-spark-main 6s linear infinite;
+}
+.kc-fw-main .kc-fw-spark {
+  animation-name: kc-fw-spark-main;
+}
+.kc-fw-second .kc-fw-spark {
+  animation-name: kc-fw-spark-second;
+}
+@keyframes kc-fw-spark-main {
+  0%, 11% { opacity: 0; transform: rotate(var(--a)) translateY(0) scaleY(0.02); }
+  13% { opacity: 1; transform: rotate(var(--a)) translateY(0) scaleY(0.2); }
+  46% { opacity: 1; transform: rotate(var(--a)) translateY(var(--g)) scaleY(1); }
+  60% { opacity: 0.45; transform: rotate(var(--a)) translateY(calc(var(--g) * 1.12)) scaleY(1); }
+  72%, 100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--g) * 1.2)) scaleY(1); }
+}
+@keyframes kc-fw-spark-second {
+  0%, 66% { opacity: 0; transform: rotate(var(--a)) translateY(0) scaleY(0.02); }
+  68% { opacity: 1; transform: rotate(var(--a)) translateY(0) scaleY(0.2); }
+  92% { opacity: 1; transform: rotate(var(--a)) translateY(var(--g)) scaleY(1); }
+  98%, 100% { opacity: 0; transform: rotate(var(--a)) translateY(calc(var(--g) * 1.12)) scaleY(1); }
+}
+.kc-fw-second {
+  top: -6%;
+  transform: translate(-28%, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kc-fw-glow,
+  .kc-fw-streak,
+  .kc-fw-flash-core {
+    animation: none;
+    opacity: 0;
+  }
+  .kc-fw-spark {
+    animation: none;
+    opacity: 0.6;
+    transform: rotate(var(--a)) translateY(var(--g)) scaleY(1);
+  }
+}
+
+/* ---- Background bursts on the home page: faint, scattered, each on its own rhythm. ---- */
+.kc-bg-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1.5px;
+  height: var(--d);
+  margin-left: -0.75px;
+  border-radius: 9999px;
+  transform-origin: 50% 0;
+  background: linear-gradient(to bottom, rgba(201, 165, 90, 0), var(--c));
+  opacity: 0;
+  animation: kc-bg-spark var(--dur) linear var(--delay) infinite;
+}
+@keyframes kc-bg-spark {
+  0%, 30% { opacity: 0; transform: rotate(var(--a)) scaleY(0); }
+  33% { opacity: 0.4; transform: rotate(var(--a)) scaleY(0.02); }
+  50% { opacity: 0.4; transform: rotate(var(--a)) scaleY(var(--k)); }
+  62% { opacity: 0.36; transform: rotate(var(--a)) scaleY(var(--k)); }
+  70%, 100% { opacity: 0; transform: rotate(var(--a)) scaleY(var(--k)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kc-bg-burst {
+    display: none;
+  }
+}

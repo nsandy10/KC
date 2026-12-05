@@ -1,0 +1,138 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  MEMBER
+  ADMIN
+}
+
+enum MembershipStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+enum ScheduleStatus {
+  DUE
+  PENDING_VERIFICATION
+  PAID
+  KC_PAYS
+}
+
+enum SubmissionStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+model User {
+  id                String       @id @default(cuid())
+  name              String
+  mobile            String       @unique
+  email             String?      @unique
+  passwordHash      String
+  role              Role         @default(MEMBER)
+  resetOtpHash      String?
+  resetOtpExpiresAt DateTime?
+  createdAt         DateTime     @default(now())
+  memberships       Membership[]
+}
+
+model ChitPlan {
+  id          String       @id @default(cuid())
+  slug        String       @unique
+  nameEn      String
+  nameTa      String
+  totalAmount Int
+  shotsFree   Int          @default(0)
+  badge       String?
+  active      Boolean      @default(true)
+  memberships Membership[]
+}
+
+model Membership {
+  id               String            @id @default(cuid())
+  userId           String
+  user             User              @relation(fields: [userId], references: [id])
+  planId           String
+  plan             ChitPlan          @relation(fields: [planId], references: [id])
+  totalAmountPaise Int
+  startDate        DateTime          @default(now())
+  status           MembershipStatus  @default(ACTIVE)
+  schedule         PaymentSchedule[]
+}
+
+model PaymentSchedule {
+  id           String              @id @default(cuid())
+  membershipId String
+  membership   Membership          @relation(fields: [membershipId], references: [id])
+  monthNo      Int
+  amountPaise  Int
+  dueDate      DateTime
+  status       ScheduleStatus      @default(DUE)
+  paidAt       DateTime?
+  submissions  PaymentSubmission[]
+
+  @@unique([membershipId, monthNo])
+}
+
+model PaymentSubmission {
+  id           String           @id @default(cuid())
+  scheduleId   String
+  schedule     PaymentSchedule  @relation(fields: [scheduleId], references: [id])
+  amountPaise  Int
+  utr          String?          @unique
+  status       SubmissionStatus @default(PENDING)
+  rejectReason String?
+  submittedAt  DateTime         @default(now())
+  verifiedAt   DateTime?
+  verifiedBy   String?
+  payerMobile   String?
+  screenshotPath String?
+}
+
+model Product {
+  id         String   @id @default(cuid())
+  code       String   @unique
+  nameEn     String
+  nameTa     String?
+  category   String?
+  pricePaise Int?
+  stock      Int?
+  active     Boolean  @default(true)
+  updatedAt  DateTime @updatedAt
+  imageUrl    String?
+  imageCredit String?
+}
+
+model CmsContent {
+  key       String   @id
+  value     String   @db.Text
+  updatedAt DateTime @updatedAt
+}
+
+model CatalogueImport {
+  id         String   @id @default(cuid())
+  fileName   String
+  fileUrl    String?
+  rowsOk     Int
+  rowsFailed Int
+  errors     String?  @db.Text
+  createdAt  DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  action    String
+  entity    String
+  entityId  String
+  detail    String?
+  createdAt DateTime @default(now())
+}

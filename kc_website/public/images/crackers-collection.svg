@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="img" aria-label="Crackers catalogue illustration">
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#F7E7BE" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#F7E7BE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="300" rx="18" fill="#F2F4F7"/>
+  <circle cx="300" cy="150" r="150" fill="url(#glow)"/>
+
+  <!-- main burst -->
+  <g stroke="#A8781F" stroke-width="2" stroke-linecap="round">
+    <line x1="300" y1="150" x2="410" y2="150"/>
+    <line x1="300" y1="150" x2="395" y2="205"/>
+    <line x1="300" y1="150" x2="355" y2="245"/>
+    <line x1="300" y1="150" x2="300" y2="260"/>
+    <line x1="300" y1="150" x2="245" y2="245"/>
+    <line x1="300" y1="150" x2="205" y2="205"/>
+    <line x1="300" y1="150" x2="190" y2="150"/>
+    <line x1="300" y1="150" x2="205" y2="95"/>
+    <line x1="300" y1="150" x2="245" y2="55"/>
+    <line x1="300" y1="150" x2="300" y2="40"/>
+    <line x1="300" y1="150" x2="355" y2="55"/>
+    <line x1="300" y1="150" x2="395" y2="95"/>
+  </g>
+  <g stroke="#D9B66E" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 5">
+    <line x1="300" y1="150" x2="368" y2="168"/>
+    <line x1="300" y1="150" x2="350" y2="200"/>
+    <line x1="300" y1="150" x2="318" y2="218"/>
+    <line x1="300" y1="150" x2="282" y2="218"/>
+    <line x1="300" y1="150" x2="250" y2="200"/>
+    <line x1="300" y1="150" x2="232" y2="168"/>
+    <line x1="300" y1="150" x2="232" y2="132"/>
+    <line x1="300" y1="150" x2="250" y2="100"/>
+    <line x1="300" y1="150" x2="282" y2="82"/>
+    <line x1="300" y1="150" x2="318" y2="82"/>
+    <line x1="300" y1="150" x2="350" y2="100"/>
+    <line x1="300" y1="150" x2="368" y2="132"/>
+  </g>
+  <g fill="#D9B66E">
+    <circle cx="410" cy="150" r="4"/>
+    <circle cx="395" cy="205" r="4"/>
+    <circle cx="355" cy="245" r="4"/>
+    <circle cx="300" cy="260" r="4"/>
+    <circle cx="245" cy="245" r="4"/>
+    <circle cx="205" cy="205" r="4"/>
+    <circle cx="190" cy="150" r="4"/>
+    <circle cx="205" cy="95" r="4"/>
+    <circle cx="245" cy="55" r="4"/>
+    <circle cx="300" cy="40" r="4"/>
+    <circle cx="355" cy="55" r="4"/>
+    <circle cx="395" cy="95" r="4"/>
+  </g>
+  <circle cx="300" cy="150" r="7" fill="#A8781F"/>
+  <circle cx="300" cy="150" r="3" fill="#FFFFFF"/>
+
+  <!-- falling trails -->
+  <path d="M355 245 Q375 275 370 300" fill="none" stroke="#D9B66E" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+  <path d="M245 245 Q225 275 230 300" fill="none" stroke="#D9B66E" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+
+  <!-- small burst, top left -->
+  <g stroke="#8A6418" stroke-width="1.6" stroke-linecap="round">
+    <line x1="140" y1="110" x2="168" y2="110"/>
+    <line x1="140" y1="110" x2="160" y2="130"/>
+    <line x1="140" y1="110" x2="140" y2="138"/>
+    <line x1="140" y1="110" x2="120" y2="130"/>
+    <line x1="140" y1="110" x2="112" y2="110"/>
+    <line x1="140" y1="110" x2="120" y2="90"/>
+    <line x1="140" y1="110" x2="140" y2="82"/>
+    <line x1="140" y1="110" x2="160" y2="90"/>
+  </g>
+
+  <!-- small burst, bottom right -->
+  <g stroke="#8A6418" stroke-width="1.6" stroke-linecap="round">
+    <line x1="460" y1="190" x2="484" y2="190"/>
+    <line x1="460" y1="190" x2="477" y2="207"/>
+    <line x1="460" y1="190" x2="460" y2="214"/>
+    <line x1="460" y1="190" x2="443" y2="207"/>
+    <line x1="460" y1="190" x2="436" y2="190"/>
+    <line x1="460" y1="190" x2="443" y2="173"/>
+    <line x1="460" y1="190" x2="460" y2="166"/>
+    <line x1="460" y1="190" x2="477" y2="173"/>
+  </g>
+
+  <!-- sparkles -->
+  <path d="M90 230 Q90 240 100 240 Q90 240 90 250 Q90 240 80 240 Q90 240 90 230 Z" fill="#A8781F"/>
+  <path d="M510 95 Q510 107 522 107 Q510 107 510 119 Q510 107 498 107 Q510 107 510 95 Z" fill="#A8781F"/>
+  <path d="M420 260 Q420 267 427 267 Q420 267 420 274 Q420 267 413 267 Q420 267 420 260 Z" fill="#D9B66E"/>
+  <path d="M180 60 Q180 68 188 68 Q180 68 180 76 Q180 68 172 68 Q180 68 180 60 Z" fill="#A8781F"/>
+</svg>
