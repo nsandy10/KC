@@ -11,6 +11,8 @@ type Product = {
   category: string | null;
   pricePaise: number | null;
   stock: number | null;
+  imageUrl: string | null;
+  imageCredit: string | null;
 };
 
 // Shown until real products are uploaded from the admin catalogue page.
