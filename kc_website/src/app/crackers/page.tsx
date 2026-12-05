@@ -31,7 +31,7 @@ export default async function CataloguePage({ searchParams }: { searchParams: { 
     console.error("Catalogue load failed", e);
   }
 
-  const categories = [...new Set(products.map((p) => p.category).filter(Boolean))] as string[];
+  const categories = Array.from(new Set(products.map((p) => p.category).filter(Boolean))) as string[];
   const q = (searchParams.q ?? "").trim().toLowerCase();
   const cat = searchParams.cat ?? "";
   const filtered = products.filter(

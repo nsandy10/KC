@@ -16,7 +16,7 @@ export async function submitPaymentAction(formData: FormData) {
   if (!config.paymentsEnabled) redirect("/dashboard?error=payments_closed");
 
   // One or more consecutive months, paid together in one UPI payment.
-  const scheduleIds = [...new Set(formData.getAll("scheduleId").map((v) => String(v)).filter(Boolean))];
+  const scheduleIds = Array.from(new Set(formData.getAll("scheduleId").map((v) => String(v)).filter(Boolean)));
   if (scheduleIds.length === 0 || scheduleIds.length > MAX_MONTHS_PER_PAYMENT) redirect("/dashboard?error=not_payable");
 
   // Mobile number used for the payment, and/or the UTR (reference) number. At least one is required.
