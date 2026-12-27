@@ -45,7 +45,7 @@ export default async function TermsPage({ searchParams }: { searchParams: { plan
             {planBenefits(plan, ta).map((b) => (
               <li
                 key={b.text}
-                className={`flex items-center gap-3 ${b.highlight ? "font-semibold text-gold" : "text-shuttle"}`}
+                className={`flex items-center gap-3 ${b.highlight ? "rounded-xl bg-gold-soft px-3 py-2 font-semibold text-gold ring-1 ring-gold/30" : "text-shuttle"}`}
               >
                 <Icon name="check_circle" className="text-gold text-[20px]" />
                 {b.text}

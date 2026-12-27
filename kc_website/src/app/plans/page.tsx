@@ -107,7 +107,7 @@ export default async function PlansPage() {
 
 function Feature({ text, highlight }: { text: string; highlight?: boolean }) {
   return (
-    <li className={`flex items-center gap-3 ${highlight ? "font-semibold text-gold" : "text-shuttle"}`}>
+    <li className={`flex items-center gap-3 ${highlight ? "rounded-xl bg-gold-soft px-3 py-2 font-semibold text-gold ring-1 ring-gold/30" : "text-shuttle"}`}>
       <Icon name="check_circle" className="text-gold text-[18px]" />
       {text}
     </li>

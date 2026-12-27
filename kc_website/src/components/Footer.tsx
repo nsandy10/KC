@@ -10,10 +10,11 @@ export default async function Footer() {
 
   return (
     <footer className="mt-20 bg-section shadow-[0_-10px_30px_-18px_rgba(30,36,48,0.2)]">
+      <div className="h-[3px] w-full bg-kc-stripe" aria-hidden />
       <div className="mx-auto grid max-w-[1280px] gap-10 px-6 py-12 md:grid-cols-3">
         <div>
-          <p className="font-serif text-2xl font-bold text-gold">KC</p>
-          <p className="mt-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-gold">Kanagu Crackers</p>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/kc-logo.png" alt="KC – Kanagu Crackers" className="h-24 w-auto rounded-xl shadow-md ring-1 ring-gold/40" />
           <p className="mt-3 text-xs text-shuttle">
             {locale === "ta"
               ? "KC – கனகு பட்டாசு • தீபாவளி கொண்டாட்ட சீட்டுகள் & பட்டாசுகள்"

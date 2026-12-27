@@ -13,7 +13,7 @@ export type TrackerItem = {
   dateText: string;
 };
 
-type Quote = { id: number; startMonth: number; endMonth: number; count: number; total: number };
+type Quote = { startMonth: number; endMonth: number; count: number; total: number };
 
 // Month-by-month tracker: one month at a time with arrows, or all 12 at once.
 // Pay buttons calculate the total for the chosen months, then continue to the payment page.
@@ -37,45 +37,52 @@ export default function PaymentTracker({
 
   const [index, setIndex] = useState(firstDue >= 0 ? firstDue : 0);
   const [view, setView] = useState<"one" | "all">("one");
-  const [quote, setQuote] = useState<Quote | null>(null);
+  // Single month is the default selection; the total below always follows the selection.
+  const [mode, setMode] = useState<"single" | "three" | "six">("single");
   const [step, setStep] = useState(0);
 
   const current = items[index];
   const singlePayable = current.status === "DUE" && current.monthNo !== 12;
+
+  const count = mode === "single" ? 1 : mode === "three" ? 3 : 6;
+  const startIdx = mode === "single" ? index : firstDue;
+  const available = mode === "single" ? singlePayable : openRun >= count;
+  const quote: Quote | null =
+    available && startIdx >= 0
+      ? (() => {
+          const slice = items.slice(startIdx, startIdx + count);
+          return {
+            startMonth: slice[0].monthNo,
+            endMonth: slice[slice.length - 1].monthNo,
+            count,
+            total: slice.reduce((sum, s) => sum + s.amountPaise, 0),
+          };
+        })()
+      : null;
 
   function go(i: number) {
     setIndex(Math.min(Math.max(i, 0), items.length - 1));
     setStep((n) => n + 1);
   }
 
-  function quoteFrom(start: number, count: number) {
-    const slice = items.slice(start, start + count);
-    setQuote({
-      id: Date.now(),
-      startMonth: slice[0].monthNo,
-      endMonth: slice[slice.length - 1].monthNo,
-      count,
-      total: slice.reduce((sum, s) => sum + s.amountPaise, 0),
-    });
-  }
-
   const btn = "kc-btn-ghost disabled:pointer-events-none disabled:opacity-40";
+  const modeBtn = (active: boolean) => `${btn} ${active ? "ring-2 ring-gold bg-gold-soft" : ""}`;
 
   return (
     <div>
-      {/* Action bar */}
+      {/* Action bar: single month first and selected by default */}
       <div className="flex flex-wrap gap-3">
-        <button type="button" className={btn} disabled={openRun < 3} onClick={() => quoteFrom(firstDue, 3)}>
+        <button type="button" className={modeBtn(mode === "single")} disabled={!singlePayable} aria-pressed={mode === "single"} onClick={() => setMode("single")}>
+          <Icon name="payment" className="text-gold text-[16px]" />
+          {ta ? "ஒரு மாதம் செலுத்து" : "Pay single month"}
+        </button>
+        <button type="button" className={modeBtn(mode === "three")} disabled={openRun < 3} aria-pressed={mode === "three"} onClick={() => setMode("three")}>
           <Icon name="date_range" className="text-gold text-[16px]" />
           {ta ? "3 மாதங்கள் செலுத்து" : "Pay 3 months"}
         </button>
-        <button type="button" className={btn} disabled={openRun < 6} onClick={() => quoteFrom(firstDue, 6)}>
+        <button type="button" className={modeBtn(mode === "six")} disabled={openRun < 6} aria-pressed={mode === "six"} onClick={() => setMode("six")}>
           <Icon name="date_range" className="text-gold text-[16px]" />
           {ta ? "6 மாதங்கள் செலுத்து" : "Pay 6 months"}
-        </button>
-        <button type="button" className={btn} disabled={!singlePayable} onClick={() => quoteFrom(index, 1)}>
-          <Icon name="payment" className="text-gold text-[16px]" />
-          {ta ? "ஒரு மாதம் செலுத்து" : "Pay single month"}
         </button>
         <button type="button" className={btn} onClick={() => setView(view === "one" ? "all" : "one")}>
           <Icon name={view === "one" ? "grid_view" : "view_carousel"} className="text-gold text-[16px]" />
@@ -85,10 +92,10 @@ export default function PaymentTracker({
         </button>
       </div>
 
-      {/* Calculated amount for the chosen months */}
+      {/* Calculated amount for the selected months, with the payment button */}
       {quote && (
         <div
-          key={quote.id}
+          key={`${mode}-${startIdx}`}
           className="kc-quote mt-6 flex flex-col gap-4 rounded-[16px] bg-section p-5 shadow-sm ring-1 ring-gold/30 md:flex-row md:items-center md:justify-between"
         >
           <div>
@@ -106,7 +113,7 @@ export default function PaymentTracker({
           </div>
           {paymentsEnabled ? (
             <Link href={`/dashboard/pay/${quote.startMonth}?months=${quote.count}&membership=${membershipId}`} className="kc-btn-gold">
-              {ta ? "பணம் செலுத்தத் தொடரவும்" : "Continue to payment"}
+              {ta ? "இப்போது செலுத்து" : "Pay now"}
             </Link>
           ) : (
             <p className="text-xs text-shuttle">{ta ? "ஆன்லைன் பணம் செலுத்தல் விரைவில் தொடங்கும்." : "Online payments open soon."}</p>
