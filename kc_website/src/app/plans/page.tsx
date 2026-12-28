@@ -47,7 +47,7 @@ export default async function PlansPage() {
             {ta ? "KC சிறப்பு சீட்டு சலுகை" : "KC Signature Chit Privilege"}
           </span>
           <h2 className="mt-5 font-sans text-3xl font-extrabold uppercase leading-tight tracking-tight text-gold md:text-4xl">
-            {ta ? "11 மாதங்கள் செலுத்துங்கள். 12-ஆம் மாதம் எங்களால் செலுத்தப்படும்!" : <>Pay for 11 months. Get the 12<sup className="ml-0.5 text-[0.55em] font-bold">th</sup> month paid by us!</>}
+            {ta ? "9 மாதங்கள் செலுத்துங்கள். 10-ஆம் மாதம் இலவசம்!" : <>Pay for 9 months. Get the 10<sup className="ml-0.5 text-[0.55em] font-bold">th</sup> month FREE!</>}
           </h2>
         </div>
       </div>

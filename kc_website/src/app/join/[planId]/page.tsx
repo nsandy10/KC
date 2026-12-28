@@ -30,8 +30,8 @@ export default async function JoinPage({ params }: { params: { planId: string } 
         <p className="mt-4 font-serif text-3xl font-bold text-gold">₹{plan.totalAmount.toLocaleString("en-IN")}</p>
         <p className="mt-2 text-sm text-shuttle">
           {ta
-            ? `மாதத் தவணை ${monthly} × 9 மாதங்கள்; 10-ஆம் மாதம் KC செலுத்தும்.`
-            : `${monthly} × 9 months. The 10th month is paid by KC.`}
+            ? `மாதத் தவணை ${monthly} × 9 மாதங்கள்; 10-ஆம் மாதம் இலவசம்.`
+            : `${monthly} × 9 months. The 10th month is FREE.`}
         </p>
 
         {existing ? (

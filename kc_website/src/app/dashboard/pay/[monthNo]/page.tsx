@@ -30,7 +30,7 @@ export default async function PayPage({
     where: { id: searchParams.membership ?? "", userId, status: "ACTIVE" },
     include: { schedule: { orderBy: { monthNo: "asc" } } },
   });
-  // The months paid together must all exist, be unpaid, and and the month paid by KC is not DUE, so it can never be included.
+  // The months paid together must all exist, be unpaid, and the month paid by KC is not DUE, so it can never be included.
   const covered = (membership?.schedule ?? []).filter((r) => r.monthNo >= startMonth && r.monthNo <= endMonth);
   const payable =
     startMonth >= 1 && covered.length === count && covered.every((r) => r.status === "DUE");

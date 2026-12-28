@@ -66,7 +66,7 @@ export default async function DashboardPage({
     const label =
       s.status === "PAID" ? (ta ? "செலுத்தியது" : "Paid")
       : s.status === "PENDING_VERIFICATION" ? (ta ? "ஆய்வில்" : "Under review")
-      : s.status === "KC_PAYS" ? (ta ? "KC செலுத்தும்" : "Paid by KC")
+      : s.status === "KC_PAYS" ? (ta ? "இலவசம்" : "Free")
       : (ta ? "நிலுவை" : "Pending");
     const dateText = isKc
       ? (ta ? `${s.monthNo}-ஆம் மாதம் இலவசம்` : `${s.monthNo}th Month Free`)
@@ -145,7 +145,7 @@ export default async function DashboardPage({
         <Metric
           label={ta ? "மாதத் தவணை" : "Monthly Contribution"}
           value={formatINR(monthly)}
-          sub={ta ? `${months}-ஆம் மாதம் KC செலுத்தும்` : `${months}th month paid by KC`}
+          sub={ta ? `${months}-ஆம் மாதம் இலவசம்` : `${months}th month FREE`}
           serif
         />
         <Metric

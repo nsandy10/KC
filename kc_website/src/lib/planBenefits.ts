@@ -23,7 +23,7 @@ export function planBenefits(
   return [
     { text: ta ? "10 மாத சீட்டு திட்டம்" : "10-month chit plan" },
     { text: ta ? `9 மாதங்கள் மட்டும் ${formatINR(monthly)} வீதம்` : `Pay ${formatINR(monthly)} × 9 months only` },
-    { text: ta ? "10-ஆம் மாதம் KC செலுத்தும்" : "10th month contribution paid by KC" },
+    { text: ta ? "10-ஆம் மாதம் இலவசம்" : "10th month FREE" },
     { text: ta ? "பார்சல் கட்டணம் இல்லை" : "No parcel charges" },
     ...(BONUS_BY_AMOUNT[p.totalAmount] ? [{ text: ta ? "ஒவ்வொரு திட்டத்திலும் சிறப்பு பரிசு இலவசம்" : "Free special bonus gift with every plan" }] : []),
   ];
