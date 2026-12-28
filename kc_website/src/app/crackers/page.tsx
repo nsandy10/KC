@@ -72,7 +72,7 @@ export default async function CataloguePage({ searchParams }: { searchParams: { 
       stock: p.stock,
     });
   }
-  const groups = [...byCategory.values()];
+  const groups = Array.from(byCategory.values());
 
   return (
     <main className="mx-auto max-w-[1232px] space-y-8 px-6 py-12">

@@ -173,7 +173,7 @@ export default function CrackerSelector({
   }
 
   const after = totals.after;
-  const roundTargets = [...new Set(ROUND_STEPS.map((step) => Math.ceil(after / step) * step))];
+  const roundTargets = Array.from(new Set(ROUND_STEPS.map((step) => Math.ceil(after / step) * step)));
   const remaining = goal === null ? 0 : goal - after;
 
   // Items that fill the remaining amount: exact pairs, and single items that fit under it.
