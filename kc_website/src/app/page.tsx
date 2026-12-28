@@ -9,6 +9,8 @@ import { getSession } from "@/lib/session";
 export default async function Home() {
   const t = getT();
   const ta = getLocale() === "ta";
+  // The Coming Soon badge shows only while the catalogue has no active products.
+  const hasCatalogue = await db.product.count({ where: { active: true } }).then((n) => n > 0).catch(() => false);
 
   // Signed-in members see their own plans here. Visitors see nothing extra.
   const session = await getSession();
@@ -25,20 +27,22 @@ export default async function Home() {
       <BackgroundBursts />
       {/* Soft gold glow behind the hero for depth */}
       <div aria-hidden className="pointer-events-none absolute inset-x-0 -top-24 -z-10 h-[560px] bg-[radial-gradient(ellipse_at_top,rgba(217,182,110,0.22),rgba(255,255,255,0)_60%)]" />
-      {/* Hero */}
+      {/* Hero: deep navy-violet band taken from the logo, so the fireworks stand out */}
+      <div className="bg-ad-band">
       <section className="mx-auto grid max-w-[1280px] items-center gap-10 px-6 py-20 md:grid-cols-2 md:py-28">
         <div>
-          <div className="kc-pill">
-            <Icon name="auto_awesome" className="text-gold text-[14px]" />
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-semibold text-ad-gold ring-1 ring-white/20">
+            <Icon name="auto_awesome" className="text-ad-gold text-[14px]" />
             {ta ? "KC – கனகு பட்டாசு • நிறுவப்பட்ட கொண்டாட்ட பிராண்ட்" : "KC – Kanagu Crackers • Established Celebration Brand"}
           </div>
-          <h1 className="mt-6 max-w-xl font-serif text-5xl font-bold leading-[1.15] tracking-tight md:text-6xl">
+          <h1 className="mt-6 max-w-xl font-serif text-5xl font-bold leading-[1.15] tracking-tight text-white md:text-6xl">
             {t("hero_title")}
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-shuttle">{t("hero_sub")}</p>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80">{t("hero_sub")}</p>
         </div>
         <HeroFireworks />
       </section>
+      </div>
 
       {myPlans.length > 0 && (
         <section className="mx-auto max-w-[1232px] px-6">
@@ -78,6 +82,7 @@ export default async function Home() {
       {/* Two offer cards, placed below the hero with normal spacing */}
       <section className="mx-auto mb-24 mt-12 grid max-w-[1232px] gap-8 px-6 md:mt-16 md:grid-cols-2">
         <OfferCard
+          accent="bg-gold-gradient"
           href="/plans"
           image="/images/pattasu-chit.svg"
           title={ta ? "பட்டாசு சீட்டு" : "Pattasu Chit"}
@@ -89,6 +94,7 @@ export default async function Home() {
           cta={ta ? "திட்டங்களைப் பார்க்க" : "Explore Plans"}
         />
         <OfferCard
+          accent="bg-kc-stripe"
           href="/crackers"
           image="/images/crackers-collection.svg"
           title={ta ? "பட்டாசு பட்டியல்" : "Crackers Catalogue"}
@@ -98,7 +104,7 @@ export default async function Home() {
               : "Discover our crackers collection for every celebration."
           }
           cta={ta ? "பட்டியலைப் பார்க்க" : "Explore Catalogue"}
-          badge={ta ? "விரைவில்" : "Coming Soon"}
+          badge={hasCatalogue ? undefined : ta ? "விரைவில்" : "Coming Soon"}
         />
       </section>
     </main>
@@ -112,7 +118,9 @@ function OfferCard({
   body,
   cta,
   badge,
+  accent,
 }: {
+  accent: string;
   href: string;
   image: string;
   title: string;
@@ -121,7 +129,8 @@ function OfferCard({
   badge?: string;
 }) {
   return (
-    <Link href={href} className="kc-card-action group flex flex-col gap-6 p-8">
+    <Link href={href} className="kc-card-action group relative flex flex-col gap-6 overflow-hidden p-8">
+      <span aria-hidden className={`absolute inset-x-0 top-0 h-1.5 ${accent}`} />
       <div className="kc-zoom overflow-hidden rounded-[18px] bg-section shadow-sm">
         <img src={image} alt="" className="block h-[240px] w-full object-contain" />
       </div>

@@ -64,7 +64,7 @@ export default async function DashboardPage({
     const isPaid = s.status === "PAID";
     const label =
       s.status === "PAID" ? (ta ? "செலுத்தியது" : "Paid")
-      : s.status === "PENDING_VERIFICATION" ? (ta ? "சரிபார்ப்பில்" : "Under verification")
+      : s.status === "PENDING_VERIFICATION" ? (ta ? "ஆய்வில்" : "Under review")
       : s.status === "KC_PAYS" ? (ta ? "KC செலுத்தும்" : "Paid by KC")
       : (ta ? "நிலுவை" : "Pending");
     const dateText = isKc
@@ -91,13 +91,13 @@ export default async function DashboardPage({
         </p>
       )}
 
-      {/* Welcome */}
-      <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+      {/* Welcome: a colour band so the page is not all white */}
+      <div className="flex flex-col gap-4 rounded-[24px] bg-ad-band p-7 text-white shadow-card md:flex-row md:items-start md:justify-between md:p-9">
         <div>
-          <h1 className="font-serif text-4xl font-bold">
+          <h1 className="font-serif text-4xl font-bold text-white">
             {ta ? `வரவேற்கிறோம், ${user?.name ?? ""}` : `Welcome, ${user?.name ?? ""}`}
           </h1>
-          <p className="mt-2 text-sm text-shuttle">
+          <p className="mt-2 text-sm text-white/80">
             Member ID: {memberCode} • {ta ? plan.nameTa : plan.nameEn} {ta ? "உறுப்பினர்" : "Member"}
           </p>
         </div>

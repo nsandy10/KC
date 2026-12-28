@@ -45,10 +45,12 @@ export default async function Header() {
     <header className="sticky top-0 z-50 shadow-[0_6px_24px_-12px_rgba(30,36,48,0.18)] bg-page/90 backdrop-blur-md">
       <div className="h-[3px] w-full bg-kc-stripe" aria-hidden />
       <nav className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-x-4 gap-y-0 px-5 py-3.5 md:px-6">
-        <Link href="/" className="kc-logo flex items-center" aria-label="KC – Kanagu Crackers home">
-          {/* Brand logo: KC mark with KANAGU CRACKERS */}
+        <Link href="/" className="kc-logo flex flex-col items-center" aria-label="KC – Kanagu Crackers home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/kc-logo.png" alt="KC – Kanagu Crackers" className="h-12 w-auto rounded-xl md:h-14 shadow-md ring-1 ring-gold/40" />
+          <img src="/images/kc-logo.png" alt="KC – Kanagu Crackers" className="h-12 w-auto md:h-14" />
+          <span className="mt-0.5 text-[10px] font-bold uppercase leading-none tracking-[0.14em] text-gold md:text-[11px]">
+            Kanagu Crackers
+          </span>
         </Link>
 
         <SiteNav items={items} actions={actions} />

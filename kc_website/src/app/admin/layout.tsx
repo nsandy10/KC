@@ -5,6 +5,7 @@ import AdminTabs from "@/components/AdminTabs";
 const tabs = [
   { href: "/admin", label: "Overview" },
   { href: "/admin/collections", label: "Collections" },
+  { href: "/admin/users", label: "Members" },
   { href: "/admin/plans", label: "Chit plans" },
   { href: "/admin/catalogue", label: "Catalogue" },
   { href: "/admin/cms", label: "About & contact" },

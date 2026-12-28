@@ -200,10 +200,12 @@ export async function uploadCatalogue(formData: FormData) {
 
       const priceRaw = String(r.price_inr ?? "").trim();
       const pricePaise = priceRaw === "" ? null : Math.round(Number(priceRaw) * 100);
+      const listRaw = String(r.list_price_inr ?? "").trim();
+      const listPaise = listRaw === "" ? null : Math.round(Number(listRaw) * 100);
       const stockRaw = String(r.stock ?? "").trim();
       const stock = stockRaw === "" ? null : Number(stockRaw);
 
-      if ((pricePaise !== null && !Number.isFinite(pricePaise)) || (stock !== null && !Number.isFinite(stock))) {
+      if ((pricePaise !== null && !Number.isFinite(pricePaise)) || (listPaise !== null && !Number.isFinite(listPaise)) || (stock !== null && !Number.isFinite(stock))) {
         failed++;
         errors.push(`Row ${i + 2}: price or stock is not a number`);
         continue;
@@ -214,6 +216,7 @@ export async function uploadCatalogue(formData: FormData) {
         nameTa: String(r.name_ta ?? "").trim() || null,
         category: String(r.category ?? "").trim() || null,
         pricePaise,
+        listPricePaise: listPaise,
         stock,
         active: String(r.active ?? "yes").trim().toLowerCase() !== "no",
       };
@@ -230,4 +233,30 @@ export async function uploadCatalogue(formData: FormData) {
   await audit(userId, "CATALOGUE_UPLOAD", "CatalogueImport", file.name, `${ok} ok, ${failed} failed`);
   revalidatePath("/crackers");
   redirect("/admin/catalogue?ok=uploaded");
+}
+
+// Removes one of a member's plans. The plan leaves the member's dashboard; its payment records are kept.
+export async function removeMembershipAction(formData: FormData) {
+  const { userId } = await requireAdmin();
+  const id = String(formData.get("id"));
+
+  const m = await db.membership.findUnique({ where: { id } });
+  if (!m || m.status !== "ACTIVE") redirect("/admin/users?error=not_active");
+
+  await db.membership.update({ where: { id }, data: { status: "CANCELLED" } });
+  await audit(userId, "REMOVE_PLAN", "Membership", id);
+  revalidatePath("/dashboard");
+  revalidatePath("/admin/users");
+  redirect("/admin/users?ok=removed");
+}
+
+// Removes every cracker so the site goes back to Coming Soon. The uploaded CSV can be imported again later.
+export async function removeAllProducts() {
+  const { userId } = await requireAdmin();
+  const { count } = await db.product.deleteMany({});
+  await audit(userId, "REMOVE_CATALOGUE", "Product", "all", `${count} products removed`);
+  revalidatePath("/");
+  revalidatePath("/crackers");
+  revalidatePath("/admin/catalogue");
+  redirect("/admin/catalogue?ok=removed");
 }

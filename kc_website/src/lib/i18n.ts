@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 
 const en = {
   hero_title: "Celebrate More. Pay Less.",
-  hero_sub: "Join a 12-month Pattasu Chit. Pay 11 months, and we pay the 12th.",
+  hero_sub: "Join the Pattasu Chit. Pay 11 months, and we pay the 12th.",
   plans: "Plans",
   join: "Join Now",
   login: "Login",

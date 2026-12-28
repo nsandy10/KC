@@ -17,6 +17,12 @@ const config: Config = {
         crimson: "#B3263C", // from the KC ad palette: accent only
         emerald: "#1F7A5A",
         violet: "#4B2A7B",
+        "ad-maroon": "#7A1A2E", // plan poster: deep maroon
+        "ad-plum": "#3C1E3C",   // plan poster: plum
+        "ad-gold": "#E4B46C",   // plan poster: gold
+        "ad-cream": "#FBF3E4",  // plan poster: cream
+        "ad-copper": "#CC6C24", // plan poster: copper
+        "ad-gold-bright": "#FFD87A", // brighter gold for text on the maroon band
         mist: "#5F6672",
       },
       fontFamily: {
@@ -27,6 +33,7 @@ const config: Config = {
         "gold-gradient": "linear-gradient(90deg, #D9B66E 0%, #EBD59E 100%)",
         "card-gradient": "linear-gradient(180deg, #FFFFFF 0%, #F5F7FA 100%)",
         "hero-gradient": "linear-gradient(180deg, #FBF4E4 0%, #FFFFFF 70%)",
+        "ad-band": "linear-gradient(135deg, #7A1A2E 0%, #5A1A36 55%, #3C1E3C 100%)",
         "kc-stripe": "linear-gradient(90deg, #A8781F 0%, #B3263C 35%, #4B2A7B 65%, #1F7A5A 100%)",
       },
       boxShadow: {

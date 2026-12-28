@@ -1,16 +1,18 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { getLocale } from "@/lib/i18n";
-import { planBenefits } from "@/lib/planBenefits";
+import { planBenefits, planBonus } from "@/lib/planBenefits";
 import Icon from "@/components/Icon";
+import BonusRibbon from "@/components/BonusRibbon";
 
 // Subtitles from the Figma design, keyed by plan slug.
-const copy: Record<string, { subEn: string; subTa: string; shots?: boolean }> = {
-  starter: { subEn: "Essential Family Chit", subTa: "அத்தியாவசிய குடும்ப சீட்டு" },
-  classic: { subEn: "Balanced Household Chit", subTa: "சமநிலை குடும்ப சீட்டு" },
-  premium: { subEn: "Signature Family Chit", subTa: "சிறப்பு குடும்ப சீட்டு" },
-  elite: { subEn: "Complimentary Shots Tier", subTa: "இலவச வெடிகள் அடுக்கு", shots: true },
-  royal: { subEn: "Grand Celebration Tier", subTa: "பெரும் கொண்டாட்ட அடுக்கு", shots: true },
+// accent: the top bar colour for each plan, drawn from the logo palette.
+const copy: Record<string, { subEn: string; subTa: string; shots?: boolean; accent: string }> = {
+  starter: { subEn: "Essential Family Chit", subTa: "அத்தியாவசிய குடும்ப சீட்டு", accent: "bg-ad-copper" },
+  classic: { subEn: "Balanced Household Chit", subTa: "சமநிலை குடும்ப சீட்டு", accent: "bg-gold-gradient" },
+  premium: { subEn: "Signature Family Chit", subTa: "சிறப்பு குடும்ப சீட்டு", accent: "bg-ad-maroon" },
+  elite: { subEn: "Complimentary Shots Tier", subTa: "இலவச வெடிகள் அடுக்கு", shots: true, accent: "bg-ad-plum" },
+  royal: { subEn: "Grand Celebration Tier", subTa: "பெரும் கொண்டாட்ட அடுக்கு", shots: true, accent: "bg-kc-stripe" },
 };
 
 // Both badge styles share one font stack and size. Only colors differ.
@@ -22,16 +24,17 @@ export default async function PlansPage() {
   const plans = await db.chitPlan.findMany({ where: { active: true }, orderBy: { totalAmount: "asc" } });
 
   return (
+    <div>
     <main className="mx-auto max-w-[1280px] px-6 pb-20 pt-16">
-      <div className="text-center">
-        <p className="kc-eyebrow">{ta ? "பிரத்யேக உறுப்பினர் நன்மைகள்" : "Exclusive member benefits"}</p>
-        <h1 className="mt-3 font-serif text-4xl font-bold md:text-5xl">
+      <section className="rounded-[28px] bg-ad-band px-6 py-14 text-center text-white md:px-12">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-ad-gold">{ta ? "பிரத்யேக உறுப்பினர் நன்மைகள்" : "Exclusive member benefits"}</p>
+        <h1 className="mt-3 font-serif text-4xl font-bold text-white md:text-5xl">
           {ta ? "உங்கள் கொண்டாட்ட திட்டத்தைத் தேர்ந்தெடுங்கள்" : "Choose Your Celebration Plan"}
         </h1>
-        <p className="mt-3 text-shuttle">
+        <p className="mt-3 text-white/80">
           {ta ? "KC – கனகு பட்டாசுடன் பிரத்யேக உறுப்பினர் நன்மைகளை அனுபவியுங்கள்." : "Enjoy exclusive membership benefits with KC – Kanagu Crackers."}
         </p>
-      </div>
+      </section>
 
       {/* Offer banner */}
       <div className="kc-card mt-12 flex flex-col items-center gap-8 p-8 md:flex-row md:p-10">
@@ -51,7 +54,8 @@ export default async function PlansPage() {
 
       <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {plans.map((p) => {
-          const c = copy[p.slug] ?? { subEn: "", subTa: "" };
+          const c = copy[p.slug] ?? { subEn: "", subTa: "", accent: "bg-gold-gradient" };
+          const bonus = planBonus(p.slug, ta);
           const badgeLower = (p.badge ?? "").toLowerCase();
           // "12 months" is already shown in the plan details, so it is not shown as a corner badge.
           const showBadge = !!p.badge && !/12\s*months?/i.test(p.badge);
@@ -59,7 +63,8 @@ export default async function PlansPage() {
           const isFilled = badgeLower.includes("exclusive") || badgeLower.includes("popular");
 
           return (
-            <div key={p.id} className="kc-card flex flex-col p-7">
+            <div key={p.id} className="kc-card relative flex flex-col overflow-hidden p-7">
+              <span aria-hidden className={`absolute inset-x-0 top-0 h-1.5 ${c.accent}`} />
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <h3 className="font-serif text-2xl font-semibold">{ta ? p.nameTa : p.nameEn}</h3>
@@ -87,9 +92,15 @@ export default async function PlansPage() {
                 )}
               </div>
 
-              <ul className="mt-6 flex-1 space-y-3 text-sm">
+              {bonus && (
+                <div className="mt-6">
+                  <BonusRibbon text={bonus} ta={ta} />
+                </div>
+              )}
+
+              <ul className="mt-5 flex-1 space-y-3 text-sm">
                 {planBenefits(p, ta).map((b) => (
-                  <Feature key={b.text} text={b.text} highlight={b.highlight} />
+                  <Feature key={b.text} text={b.text} />
                 ))}
               </ul>
 
@@ -102,6 +113,7 @@ export default async function PlansPage() {
         })}
       </div>
     </main>
+    </div>
   );
 }
 

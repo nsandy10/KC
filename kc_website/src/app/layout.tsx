@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BackButton from "@/components/BackButton";
 import RouteLoader from "@/components/RouteLoader";
+import BackgroundCrackers from "@/components/BackgroundCrackers";
 import { getLocale } from "@/lib/i18n";
 
 const playfair = Playfair_Display({
@@ -38,7 +39,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Suspense fallback={null}>
           <RouteLoader />
         </Suspense>
-        {children}
+        <div className="relative isolate overflow-x-clip">
+          <BackgroundCrackers />
+          {children}
+        </div>
         <Footer />
       </body>
     </html>

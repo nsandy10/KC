@@ -4,6 +4,20 @@ import { signedUrl } from "@/lib/storage";
 import { verifySubmission, rejectSubmission, markKcPaid } from "@/app/actions/admin";
 import { card, input, btn } from "@/lib/ui";
 
+// Times are shown in India time, whatever timezone the server runs in (Vercel runs in UTC).
+function fmtIst(d: Date) {
+  return d.toLocaleString("en-IN", {
+    timeZone: "Asia/Kolkata",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  }) + " IST";
+}
+
 export default async function CollectionsPage() {
   const [pendingRows, kcDue] = await Promise.all([
     db.paymentSubmission.findMany({
@@ -42,8 +56,12 @@ export default async function CollectionsPage() {
                   <p className="text-sm">
                     <b>{m.user.name}</b> · {m.plan.nameEn} · Month {s.schedule.monthNo} · {formatINR(s.amountPaise)}
                   </p>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[12px] bg-gold-soft px-3 py-2 text-xs ring-1 ring-gold/30">
+                    <span className="font-semibold text-gold">Paid clicked: {fmtIst(s.submittedAt)}</span>
+                    <span className="text-shuttle">Ref: <span className="font-mono font-semibold text-ink">{s.id.slice(-8).toUpperCase()}</span></span>
+                  </div>
                   <p className="break-all text-xs text-shuttle">
-                    UTR: <span className="font-semibold text-ink">{s.utr ?? "not given"}</span> · Submitted {s.submittedAt.toLocaleString("en-IN")}
+                    UTR: <span className="font-semibold text-ink">{s.utr ?? "not given"}</span>
                   </p>
                   <p className="text-xs text-shuttle">
                     Member mobile: {memberMobile} · Paid from:{" "}

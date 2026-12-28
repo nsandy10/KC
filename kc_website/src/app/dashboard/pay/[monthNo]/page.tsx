@@ -6,7 +6,7 @@ import { getLocale, getT } from "@/lib/i18n";
 import { config } from "@/lib/config";
 import { formatINR } from "@/lib/money";
 import { upiDeepLink } from "@/lib/upi";
-import { submitPaymentAction } from "@/app/actions/payments";
+import PaymentForm from "@/components/PaymentForm";
 import Icon from "@/components/Icon";
 
 // Pays one month (?months=1, the default) or a run of consecutive months starting at :monthNo (up to 6).
@@ -15,7 +15,7 @@ export default async function PayPage({
   searchParams,
 }: {
   params: { monthNo: string };
-  searchParams: { months?: string; membership?: string };
+  searchParams: { months?: string; membership?: string; error?: string };
 }) {
   const { userId } = await requireUser();
   const t = getT();
@@ -23,6 +23,8 @@ export default async function PayPage({
   const startMonth = Number(params.monthNo);
   const count = Math.min(Math.max(Math.floor(Number(searchParams.months ?? 1)) || 1, 1), 6);
   const endMonth = startMonth + count - 1;
+  // Where the form returns to if the server rejects it (so the popup shows on this page).
+  const returnTo = `/dashboard/pay/${startMonth}?months=${count}&membership=${encodeURIComponent(searchParams.membership ?? "")}`;
 
   const membership = await db.membership.findFirst({
     where: { id: searchParams.membership ?? "", userId, status: "ACTIVE" },
@@ -99,15 +101,16 @@ export default async function PayPage({
 
       {/* UTR submission */}
       {config.paymentsEnabled && (
-        <form id="payment-form" action={submitPaymentAction} className="kc-card space-y-6 p-5 md:p-7">
+        <PaymentForm ta={ta} className="kc-card space-y-6 p-5 md:p-7" returnError={searchParams.error ?? null} key={searchParams.error ?? ""}>
           {covered.map((r) => (
             <input key={r.id} type="hidden" name="scheduleId" value={r.id} />
           ))}
+          <input type="hidden" name="returnTo" value={returnTo} />
 
           <p className="rounded-[12px] ring-1 ring-black/5 shadow-sm bg-section p-3 text-xs text-gold">
             {ta
               ? "கீழே உள்ள இரண்டில் ஒன்றை உள்ளிடவும்: பணம் செலுத்திய மொபைல் எண் அல்லது UTR / பரிவர்த்தனை எண்."
-              : "Fill in one of these two: the mobile number used for payment, or the UTR / reference number."}
+              : "Fill in either the mobile number used for payment or the UTR / reference number. You only need one of them."}
           </p>
 
           <div>
@@ -162,7 +165,7 @@ export default async function PayPage({
               className="mt-2 block w-full text-sm text-shuttle file:mr-4 file:rounded-[10px] file:border-0 file:bg-gold-gradient file:px-4 file:py-2 file:font-semibold file:text-navy"
             />
           </div>
-        </form>
+        </PaymentForm>
       )}
 
       {/* Paid: submits the payment form above (linked by form id) */}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
-import { uploadCatalogue, uploadProductImage, useOpenPicture } from "@/app/actions/admin";
+import { uploadCatalogue, uploadProductImage, useOpenPicture, removeAllProducts } from "@/app/actions/admin";
+import RemoveCatalogueButton from "@/components/RemoveCatalogueButton";
 import { searchOpenPictures, type OpenPicture } from "@/lib/commons";
 import { card, btn } from "@/lib/ui";
 
@@ -34,7 +35,10 @@ export default async function CataloguePage({
     }
   }
 
-  const notice = searchParams.ok ? "Picture saved." : searchParams.error ? notices[searchParams.error] : undefined;
+  const notice =
+    searchParams.ok === "removed"
+      ? "Catalogue removed. The site shows Coming Soon until you upload a new list."
+      : searchParams.ok ? "Picture saved." : searchParams.error ? notices[searchParams.error] : undefined;
 
   return (
     <div className="space-y-6">
@@ -60,6 +64,15 @@ export default async function CataloguePage({
           </p>
         ))}
       </div>
+
+      {products.length > 0 && (
+        <form action={removeAllProducts} className={`${card} flex flex-wrap items-center justify-between gap-4`}>
+          <p className="text-sm text-shuttle">
+            Remove every cracker from the catalogue. The site goes back to Coming Soon. You can upload the list again later.
+          </p>
+          <RemoveCatalogueButton />
+        </form>
+      )}
 
       {target && (
         <div className={`${card} space-y-4`}>

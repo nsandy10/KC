@@ -5,6 +5,7 @@ import { getLocale } from "@/lib/i18n";
 import { formatINR, monthlyPaise } from "@/lib/money";
 import { joinPlanAction } from "@/app/actions/membership";
 import Icon from "@/components/Icon";
+import JoinAgainPanel from "@/components/JoinAgainPanel";
 
 // Confirmation before a member joins a plan. Visitors who are not signed in go to login first.
 export default async function JoinPage({ params }: { params: { planId: string } }) {
@@ -34,9 +35,7 @@ export default async function JoinPage({ params }: { params: { planId: string } 
         </p>
 
         {existing ? (
-          <p className="mt-8 rounded-[12px] ring-1 ring-black/5 shadow-sm bg-section p-4 text-sm text-gold">
-            {ta ? "இந்தத் திட்டத்தில் நீங்கள் ஏற்கனவே சேர்ந்துள்ளீர்கள்." : "You have already joined this plan."}
-          </p>
+          <JoinAgainPanel ta={ta} planId={plan.id} membershipId={existing.id} />
         ) : (
           <form action={joinPlanAction} className="mt-8">
             <input type="hidden" name="planId" value={plan.id} />

@@ -105,6 +105,7 @@ model Product {
   nameTa     String?
   category   String?
   pricePaise Int?
+  listPricePaise Int?
   stock      Int?
   active     Boolean  @default(true)
   updatedAt  DateTime @updatedAt

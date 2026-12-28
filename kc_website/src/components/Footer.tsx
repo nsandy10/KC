@@ -14,7 +14,9 @@ export default async function Footer() {
       <div className="mx-auto grid max-w-[1280px] gap-10 px-6 py-12 md:grid-cols-3">
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/kc-logo.png" alt="KC – Kanagu Crackers" className="h-24 w-auto rounded-xl shadow-md ring-1 ring-gold/40" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/kc-logo.png" alt="KC – Kanagu Crackers" className="h-24 w-auto" />
+          <p className="mt-1 text-xs font-bold uppercase leading-none tracking-[0.14em] text-gold">Kanagu Crackers</p>
           <p className="mt-3 text-xs text-shuttle">
             {locale === "ta"
               ? "KC – கனகு பட்டாசு • தீபாவளி கொண்டாட்ட சீட்டுகள் & பட்டாசுகள்"
