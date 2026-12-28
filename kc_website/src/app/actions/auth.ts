@@ -6,8 +6,8 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { createSession, destroySession } from "@/lib/session";
 import { buildSchedule } from "@/lib/schedule";
-import { newOtp, hashOtp } from "@/lib/otp";
-import { sendOtp } from "@/lib/sms";
+import { hashOtp } from "@/lib/otp";
+import { randomBytes } from "crypto";
 
 const RegisterSchema = z.object({
   name: z.string().min(2, "Enter your name"),
@@ -73,22 +73,29 @@ export async function loginAction(formData: FormData) {
 // Step 1 of password reset: send a code to the registered mobile.
 export async function requestResetOtpAction(formData: FormData) {
   const mobile = String(formData.get("mobile") ?? "").trim();
+  const name = String(formData.get("name") ?? "").trim().replace(/\s+/g, " ");
   if (!/^[6-9]\d{9}$/.test(mobile)) {
     redirect("/forgot-password?error=Enter%20a%20valid%20mobile%20number");
   }
-
-  const user = await db.user.findUnique({ where: { mobile } });
-  // Same message whether or not the number is registered, so numbers can't be checked.
-  if (user) {
-    const otp = newOtp();
-    await db.user.update({
-      where: { id: user.id },
-      data: { resetOtpHash: hashOtp(otp), resetOtpExpiresAt: new Date(Date.now() + 10 * 60 * 1000) },
-    });
-    await sendOtp(mobile, otp);
+  if (!name) {
+    redirect(`/forgot-password?mobile=${mobile}&error=${encodeURIComponent("Enter the name you registered with")}`);
   }
 
-  redirect(`/forgot-password?mobile=${mobile}&sent=1`);
+  const user = await db.user.findUnique({ where: { mobile } });
+  const nameMatches =
+    !!user && (user.name ?? "").trim().replace(/\s+/g, " ").toLowerCase() === name.toLowerCase();
+  // Same message whether the number is unknown or the name is wrong, so numbers can't be checked.
+  if (!user || !nameMatches) {
+    redirect(`/forgot-password?mobile=${mobile}&error=${encodeURIComponent("We could not verify these details. Please contact KC.")}`);
+  }
+
+  // Details matched: issue a single-use token (valid 10 minutes). Only its hash is stored.
+  const token = randomBytes(24).toString("hex");
+  await db.user.update({
+    where: { id: user.id },
+    data: { resetOtpHash: hashOtp(token), resetOtpExpiresAt: new Date(Date.now() + 10 * 60 * 1000) },
+  });
+  redirect(`/forgot-password?mobile=${mobile}&verified=1&t=${token}`);
 }
 
 // Step 2 of password reset: check the code and set the new password.
@@ -96,7 +103,7 @@ export async function resetPasswordAction(formData: FormData) {
   const mobile = String(formData.get("mobile") ?? "").trim();
   const otp = String(formData.get("otp") ?? "").trim();
   const password = String(formData.get("password") ?? "");
-  const back = `/forgot-password?mobile=${mobile}&sent=1`;
+  const back = `/forgot-password?mobile=${mobile}`;
 
   if (password.length < 8) redirect(`${back}&error=${encodeURIComponent("Password must be at least 8 characters")}`);
 
