@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { requireUser } from "@/lib/session";
 import { buildSchedule } from "@/lib/schedule";
 
-// A signed-in member joins one more chit plan. Each plan gets its own 12-month schedule.
+// A signed-in member joins one more chit plan. Each plan gets its own 10-month schedule.
 export async function joinPlanAction(formData: FormData) {
   const { userId } = await requireUser();
   const planId = String(formData.get("planId") ?? "");

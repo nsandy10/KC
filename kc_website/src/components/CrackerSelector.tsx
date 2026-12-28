@@ -278,9 +278,9 @@ export default function CrackerSelector({
 
       {/* Totals and place order: shown only after at least one item is selected. Sticks to the right while scrolling on large screens. */}
       {totals.count > 0 && (
-        <aside className="lg:sticky lg:top-24 lg:self-start">
-          <div className="space-y-5 rounded-[20px] bg-white p-6 text-ink shadow-card ring-1 ring-black/10">
-            <div>
+        <aside className="max-lg:sticky max-lg:bottom-3 max-lg:z-30 lg:sticky lg:top-24 lg:self-start">
+          <div className="space-y-5 rounded-[20px] bg-white p-6 text-ink shadow-card ring-1 ring-black/10 max-lg:space-y-2 max-lg:p-3">
+            <div className="max-lg:hidden">
               <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-shuttle">{ta ? "சலுகைக்கு முன் மொத்தம்" : "Total price"}</p>
               <p className="mt-1 font-serif text-2xl text-ink line-through opacity-60">{formatINR(totals.before)}</p>
             </div>
@@ -288,14 +288,14 @@ export default function CrackerSelector({
               <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-shuttle">{ta ? "சலுகைக்குப் பின் மொத்தம்" : "Net rate total"}</p>
               <p className="mt-1 font-serif text-3xl font-bold text-ink">{formatINR(totals.after)}</p>
             </div>
-            <div>
+            <div className="max-lg:hidden">
               <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-shuttle">{ta ? "நீங்கள் சேமிப்பது" : "You save"}</p>
               <p className="mt-1 font-serif text-lg font-bold text-gold">{formatINR(totals.saved)}</p>
             </div>
-            <p className="border-t border-black/10 pt-4 text-xs text-shuttle">
+            <p className="border-t border-black/10 pt-4 text-xs text-shuttle max-lg:hidden">
               {totals.count} {ta ? "பொருட்கள் தேர்ந்தெடுக்கப்பட்டன" : totals.count === 1 ? "item selected" : "items selected"}
             </p>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 max-lg:flex-row">
               <button type="button" onClick={() => setReview(true)} className="kc-btn-gold w-full">
                 {ta ? "ஆர்டர் செய்" : "Place order"}
               </button>
@@ -344,7 +344,7 @@ export default function CrackerSelector({
                         {ta ? `${formatINR(hintTarget)} வரை முழுமையாக்கவா?` : `Round off to ${formatINR(hintTarget)}?`}
                       </div>
                     ) : (
-                      <div className="w-72 max-h-[40vh] space-y-2 overflow-y-auto rounded-[14px] bg-white p-4 text-ink shadow-card ring-1 ring-black/10">
+                      <div className="w-[min(18rem,85vw)] max-h-[40vh] space-y-2 overflow-y-auto rounded-[14px] bg-white p-4 text-ink shadow-card ring-1 ring-black/10">
                         <p className="text-xs font-semibold uppercase tracking-wide text-shuttle">
                           {ta ? `${formatINR(hintTarget)} வரை` : `Round up to ${formatINR(hintTarget)}`}
                         </p>

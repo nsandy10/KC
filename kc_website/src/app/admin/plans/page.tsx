@@ -20,7 +20,7 @@ export default async function PlansAdmin() {
             <input type="checkbox" name="active" defaultChecked={p.active} /> Active
           </label>
           <p className="text-sm text-shuttle md:col-span-2">
-            Member monthly (months 1–11): {formatINR(monthlyPaise(p.totalAmount))} · KC pays month 12
+            Member monthly (months 1–9): {formatINR(monthlyPaise(p.totalAmount))} · KC pays month 10
           </p>
           <button className={`${btn} md:col-span-3`}>Save plan</button>
         </form>

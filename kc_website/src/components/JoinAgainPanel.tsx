@@ -51,8 +51,8 @@ export default function JoinAgainPanel({
             </h2>
             <p className="mt-2 text-sm text-shuttle">
               {ta
-                ? "இந்தத் திட்டத்திற்கு புதிய 12 மாத அட்டவணை உங்கள் டாஷ்போர்டில் சேர்க்கப்படும். தற்போதுள்ள திட்டம் மாறாது."
-                : "A new 12-month schedule for this plan will be added to your dashboard. Your existing plan stays as it is."}
+                ? "இந்தத் திட்டத்திற்கு புதிய 10 மாத அட்டவணை உங்கள் டாஷ்போர்டில் சேர்க்கப்படும். தற்போதுள்ள திட்டம் மாறாது."
+                : "A new 10-month schedule for this plan will be added to your dashboard. Your existing plan stays as it is."}
             </p>
             <div className="mt-6 grid gap-3 sm:grid-cols-2">
               <button type="button" onClick={() => setConfirming(false)} className="kc-btn-ghost w-full justify-center">

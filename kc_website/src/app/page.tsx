@@ -57,7 +57,8 @@ export default async function Home() {
             <div className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {myPlans.map((m) => {
                 const paid = m.schedule.filter((s) => s.status === "PAID").length;
-                const pct = Math.round((paid / 12) * 100);
+                const months = m.schedule.length;
+                const pct = Math.round((paid / months) * 100);
                 return (
                   <Link
                     key={m.id}
@@ -66,7 +67,7 @@ export default async function Home() {
                   >
                     <p className="font-serif text-xl font-semibold">{ta ? m.plan.nameTa : m.plan.nameEn}</p>
                     <p className="mt-1 text-xs text-shuttle">
-                      {paid} / 12 {ta ? "மாதங்கள் முடிந்தது" : "months completed"}
+                      {paid} / {months} {ta ? "மாதங்கள் முடிந்தது" : "months completed"}
                     </p>
                     <div className="mt-4 h-2 overflow-hidden rounded-full bg-page ring-1 ring-black/5">
                       <div className="h-full rounded-full bg-gold-gradient" style={{ width: `${pct}%` }} />

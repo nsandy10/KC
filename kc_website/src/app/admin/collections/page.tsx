@@ -105,7 +105,7 @@ export default async function CollectionsPage() {
       </section>
 
       <section>
-        <h2 className="mb-3 text-lg font-semibold">KC 12th-month payouts</h2>
+        <h2 className="mb-3 text-lg font-semibold">KC last-month payouts</h2>
         <div className="space-y-2">
           {kcDue.map((s) => (
             <div key={s.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-section p-3 shadow-sm ring-1 ring-black/5 text-sm">

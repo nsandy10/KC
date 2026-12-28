@@ -48,7 +48,7 @@ export async function submitPaymentAction(formData: FormData) {
     where: { id: { in: scheduleIds }, membership: { userId } },
     orderBy: { monthNo: "asc" },
   });
-  if (schedules.length !== scheduleIds.length || schedules.some((s) => s.status !== "DUE" || s.monthNo === 12)) {
+  if (schedules.length !== scheduleIds.length || schedules.some((s) => s.status !== "DUE")) {
     backToPayment(formData, "not_payable");
   }
 

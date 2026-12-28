@@ -20,7 +20,7 @@ export default async function AdminOverview() {
     ["Active memberships", activeMembers],
     ["Pending verifications", pending],
     ["Total received (verified)", formatINR(received._sum.amountPaise ?? 0)],
-    [`KC 12th-month commitment (${kc._count} months)`, formatINR(kc._sum.amountPaise ?? 0)],
+    [`KC last-month commitment (${kc._count} months)`, formatINR(kc._sum.amountPaise ?? 0)],
   ];
 
   return (

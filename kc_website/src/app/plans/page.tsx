@@ -55,7 +55,7 @@ export default async function PlansPage() {
       <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {plans.map((p) => {
           const c = copy[p.slug] ?? { subEn: "", subTa: "", accent: "bg-gold-gradient" };
-          const bonus = planBonus(p.slug, ta);
+          const bonus = planBonus(p.totalAmount, ta);
           const badgeLower = (p.badge ?? "").toLowerCase();
           // "12 months" is already shown in the plan details, so it is not shown as a corner badge.
           const showBadge = !!p.badge && !/12\s*months?/i.test(p.badge);
@@ -84,12 +84,6 @@ export default async function PlansPage() {
               <div className="mt-6 rounded-2xl bg-section py-5 px-4">
                 <p className="font-serif text-5xl font-bold text-gold">₹{p.totalAmount.toLocaleString("en-IN")}</p>
                 <p className="mt-1 font-sans text-xs text-shuttle">{ta ? "மொத்த கொண்டாட்ட மதிப்பு" : "Total Celebration Value"}</p>
-                {c.shots && p.shotsFree > 0 && (
-                  <span className={`${badgeBase} mt-3 gap-1.5 ring-1 ring-black/5 shadow-sm bg-gold-soft text-gold`}>
-                    <Icon name="celebration" className="text-[14px]" />
-                    {p.shotsFree} {ta ? "shot இலவசம்" : "Shot Free"}
-                  </span>
-                )}
               </div>
 
               {bonus && (

@@ -35,7 +35,7 @@ export default async function MembersPage({ searchParams }: { searchParams: { q?
                   <b>{m.user.name}</b> · {m.user.mobile} · {m.plan.nameEn}
                 </p>
                 <p className="text-xs text-shuttle">
-                  Joined {m.startDate.toLocaleDateString("en-IN")} · {paid}/12 paid
+                  Joined {m.startDate.toLocaleDateString("en-IN")} · {paid}/{m.schedule.length} paid
                 </p>
                 <p className="text-xs">
                   <span className={`rounded-full px-2 py-0.5 font-semibold ${active ? "bg-green-50 text-green-700" : "bg-red-50 text-red-700"}`}>

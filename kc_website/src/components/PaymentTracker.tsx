@@ -29,10 +29,10 @@ export default function PaymentTracker({
   membershipId: string;
 }) {
   // The first month the member can pay now, and how many unpaid months follow it in a row.
-  const firstDue = items.findIndex((s) => s.status === "DUE" && s.monthNo !== 12);
+  const firstDue = items.findIndex((s) => s.status === "DUE");
   let openRun = 0;
   if (firstDue >= 0) {
-    for (let i = firstDue; i < items.length && items[i].status === "DUE" && items[i].monthNo !== 12; i++) openRun++;
+    for (let i = firstDue; i < items.length && items[i].status === "DUE"; i++) openRun++;
   }
 
   const [index, setIndex] = useState(firstDue >= 0 ? firstDue : 0);
@@ -42,7 +42,7 @@ export default function PaymentTracker({
   const [step, setStep] = useState(0);
 
   const current = items[index];
-  const singlePayable = current.status === "DUE" && current.monthNo !== 12;
+  const singlePayable = current.status === "DUE";
 
   const count = mode === "single" ? 1 : mode === "three" ? 3 : 6;
   const startIdx = mode === "single" ? index : firstDue;
@@ -87,7 +87,7 @@ export default function PaymentTracker({
         <button type="button" className={btn} onClick={() => setView(view === "one" ? "all" : "one")}>
           <Icon name={view === "one" ? "grid_view" : "view_carousel"} className="text-gold text-[16px]" />
           {view === "one"
-            ? ta ? "அனைத்து 12 மாதங்களையும் காட்டு" : "Show all 12 months"
+            ? ta ? `அனைத்து ${items.length} மாதங்களையும் காட்டு` : `Show all ${items.length} months`
             : ta ? "ஒரு மாதமாகக் காட்டு" : "Show one month at a time"}
         </button>
       </div>
@@ -191,7 +191,7 @@ function MonthCard({
   const isPending = item.status === "PENDING_VERIFICATION";
   const highlighted = isKc || isPaid || isPending;
   const icon = isPaid ? "check_circle" : isPending ? "schedule" : isKc ? "redeem" : "radio_button_unchecked";
-  const canPay = paymentsEnabled && item.status === "DUE" && item.monthNo !== 12;
+  const canPay = paymentsEnabled && item.status === "DUE";
 
   return (
     <div

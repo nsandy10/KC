@@ -2,7 +2,7 @@ import { cookies } from "next/headers";
 
 const en = {
   hero_title: "Celebrate More. Pay Less.",
-  hero_sub: "Join the Pattasu Chit. Pay 11 months, and we pay the 12th.",
+  hero_sub: "Join the Pattasu Chit. Pay 9 months, and we pay the 10th.",
   plans: "Plans",
   join: "Join Now",
   login: "Login",
@@ -30,7 +30,7 @@ const en = {
 
 const ta: Record<keyof typeof en, string> = {
   hero_title: "அதிகமாகக் கொண்டாடுங்கள். குறைவாகச் செலுத்துங்கள்.",
-  hero_sub: "12 மாத பட்டாசு சீட்டில் சேருங்கள். 11 மாதங்கள் செலுத்துங்கள்; 12-ஆம் மாதம் நாங்கள் செலுத்துவோம்.",
+  hero_sub: "10 மாத பட்டாசு சீட்டில் சேருங்கள். 9 மாதங்கள் செலுத்துங்கள்; 10-ஆம் மாதம் நாங்கள் செலுத்துவோம்.",
   plans: "திட்டங்கள்",
   join: "இப்போதே சேருங்கள்",
   login: "உள்நுழை",

@@ -40,8 +40,9 @@ export default async function DashboardPage({
   const paid = schedule.filter((s) => s.status === "PAID").length;
   const pending = schedule.filter((s) => s.status === "PENDING_VERIFICATION").length;
   const remaining = schedule.filter((s) => s.status === "DUE").length;
-  const pct = Math.round((paid / 12) * 100);
-  const monthly = monthlyPaise(plan.totalAmount);
+  const months = schedule.length;
+  const pct = Math.round((paid / months) * 100);
+  const monthly = monthlyPaise(plan.totalAmount, months);
   const memberCode = `KC-${membership.startDate.getFullYear()}-${membership.id.slice(-4).toUpperCase()}`;
   const fmtDate = (d: Date) => d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
 
@@ -68,7 +69,7 @@ export default async function DashboardPage({
       : s.status === "KC_PAYS" ? (ta ? "KC செலுத்தும்" : "Paid by KC")
       : (ta ? "நிலுவை" : "Pending");
     const dateText = isKc
-      ? (ta ? "12-ஆம் மாதம் இலவசம்" : "12th Month Free")
+      ? (ta ? `${s.monthNo}-ஆம் மாதம் இலவசம்` : `${s.monthNo}th Month Free`)
       : isPaid && s.paidAt
       ? fmtDate(s.paidAt)
       : ""; // No due date shown: members can pay any day in the month.
@@ -131,26 +132,26 @@ export default async function DashboardPage({
         <Metric
           label={ta ? "தேர்ந்த சீட்டு திட்டம்" : "Selected Chit Plan"}
           value={ta ? plan.nameTa : plan.nameEn}
-          sub={plan.shotsFree > 0 ? `${ta ? "உள்ளடங்கியது" : "Includes"} ${plan.shotsFree} ${ta ? "shot இலவசம்" : "Shot Free"}` : plan.badge ?? ""}
+          sub={plan.badge ?? ""}
           highlight
           serif
         />
         <Metric
           label={ta ? "மொத்த திட்டத் தொகை" : "Total Plan Amount"}
           value={`₹${plan.totalAmount.toLocaleString("en-IN")}`}
-          sub={ta ? "மொத்த காலம்: 12 மாதங்கள்" : "Total Duration: 12 Months"}
+          sub={ta ? `மொத்த காலம்: ${months} மாதங்கள்` : `Total Duration: ${months} Months`}
           serif
         />
         <Metric
           label={ta ? "மாதத் தவணை" : "Monthly Contribution"}
           value={formatINR(monthly)}
-          sub={ta ? "12-ஆம் மாதம் KC செலுத்தும்" : "12th month paid by KC"}
+          sub={ta ? `${months}-ஆம் மாதம் KC செலுத்தும்` : `${months}th month paid by KC`}
           serif
         />
         <Metric
           label={ta ? "முடிந்த மாதங்கள்" : "Months Completed"}
-          value={`${paid} / 12`}
-          sub={`${12 - paid} ${ta ? "மாதங்கள் நிலுவை" : "Months Pending"}`}
+          value={`${paid} / ${months}`}
+          sub={`${months - paid} ${ta ? "மாதங்கள் நிலுவை" : "Months Pending"}`}
           serif
         />
       </div>
@@ -159,9 +160,9 @@ export default async function DashboardPage({
       <section className="kc-card p-6 md:p-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div>
-            <h2 className="font-serif text-2xl font-semibold">{ta ? "12 மாத பணம் செலுத்தல் கண்காணிப்பு" : "12-Month Payment Tracker"}</h2>
+            <h2 className="font-serif text-2xl font-semibold">{ta ? `${months} மாத பணம் செலுத்தல் கண்காணிப்பு` : `${months}-Month Payment Tracker`}</h2>
             <p className="mt-1 text-sm text-shuttle">
-              {paid} {ta ? "இல் 12 மாதங்கள் முடிந்தது" : "of 12 Months Completed"} • {pending + remaining}{" "}
+              {paid} {ta ? `இல் ${months} மாதங்கள் முடிந்தது` : `of ${months} Months Completed`} • {pending + remaining}{" "}
               {ta ? "மாதங்கள் நிலுவை" : "Months Pending"} {ta ? "" : "(Verified by KC Administration)"}
             </p>
           </div>

@@ -1,7 +1,9 @@
-// Member pays months 1-11 at total/12 each. Month 12 is paid by KC.
+// Member pays months 1-9 at total/10 each. Month 10 is paid by KC.
 // Stored in paise (1 rupee = 100 paise) so that values like 5000/12 stay exact.
-export function monthlyPaise(totalRupees: number): number {
-  return Math.round((totalRupees * 100) / 12);
+export const CHIT_MONTHS = 10;
+
+export function monthlyPaise(totalRupees: number, months: number = CHIT_MONTHS): number {
+  return Math.round((totalRupees * 100) / months);
 }
 
 export function formatINR(paise: number): string {
